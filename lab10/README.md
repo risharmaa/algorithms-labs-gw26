@@ -117,14 +117,17 @@ using its two endpoint labels.
 
 | Vertex removed | Edge added | `key[D]` | `key[E]` |
 |---|---|---|---|
-| `B` | TODO | TODO | TODO |
-| `C` | TODO | TODO | TODO |
-| `D` | TODO | TODO | TODO |
+| `B` | `A--B` | `4` | `inf` |
+| `C` | `B--C` | `4` | `6` |
+| `D` | `B--D` | `4` | `6` |
 
 1. Which vertex becomes `C`'s parent, and what causes the change? 
 
+`B` becomes `C`'s parent because `B--C` is `1`, which is less than `key[C]=3`
 
 2. After removing `E`, what are the tree's four edges and total weight? 
+
+After removing `E`, the nodes left are `A--B`, `B--C`, `B--D`, and `C--E`, giving us a total weight of `13`.
 
 
 
@@ -199,12 +202,16 @@ after each check, including checks that leave them unchanged.
 
 | Edge checked | Candidate | Distance of `v` | Parent of `v` |
 |---|---|---|---|
-| `B -> C` | TODO | TODO | TODO |
-| `C -> D` | TODO | TODO | TODO |
-| `C -> E` | TODO | TODO | TODO |
-| `D -> E` | TODO | TODO | TODO |
+| `B -> C` | `3` | `3` | `A` |
+| `C -> D` | `8` | `6` | `B` |
+| `C -> E` | `9` | `9` | `C` |
+| `D -> E` | `13` | `9` | `C` |
 
 Give the final distance array and the shortest path from `A` to `E`:
+
+Final distance array: [0, 2, 3, 6, 9]
+
+Shortest path: `A`->`C`->`E`
 
  **TODO**
 
@@ -223,11 +230,18 @@ undirected graphs, including graphs with unreachable vertices.
    `C`'s parent under each algorithm? What quantity does each algorithm
    minimize? 
 
+Under Prim's algorithm, B is the parent. The quantity minimized is the total weight of all edges in the tree.
+
+Under Dijkstra's algorithm, A is the parent. The quantitize minimzed is the total path weight from A to each vertex.
 
 2. Consider the directed edges `S -> A: 2`, `S -> B: 5`, and `B -> A: -4`.
    Starting from `S`, which distance does Dijkstra finalize too early?
    Give the actual shortest distance and explain why the negative edge
    causes a problem.
+
+Dijkstra finalizes distance A too early.
+The actual shortest distance to A is S->B->A, which has a weight of 1 (5 + -4 = 1)
+The negative edge causes a problem because distance[A] < distance[B], so the algorithm pops A first. However, it fails to realize that the negative edge exists from B->A, creating a shortest path
 
 
 3. Let `V` and `E` be the numbers of vertices and edges. For the provided
@@ -237,6 +251,10 @@ undirected graphs, including graphs with unreachable vertices.
    auxiliary space bounds. Exclude the input graph from space. What is
    the time bound if finding the minimum instead scans an unsorted array
    of vertices?
+
+The worst-case time is O((V+E)logV) because in the worst case, we have to remove E edges for each removal which is already O(logV) and to build also takes O(V). The auxiliary space bound is O(V) because we have to hold V elements in our graph.
+
+If finding the minimum instead scans an unsorted array, we have to iterate through every element of the array, making the time complexity O(V^2).
 
 
 ---
