@@ -21,8 +21,8 @@ another? In each problem, the table stores answers that later updates reuse.
 | `dynamic_programming.py` | Two implementation TODOs |
 | `lab_checks.py` | Provided checks |
 
-- [ ] Trace and implement Floyd–Warshall.
-- [ ] Trace and implement edit distance.
+- [x] Trace and implement Floyd–Warshall.
+- [x] Trace and implement edit distance.
 
 ---
 
@@ -84,11 +84,13 @@ candidate. Use values available in that round.
 
 | Round | Entry | Old value | Candidate | New value |
 |---|---|---|---|---|
-| `B` | `A -> C` | 7 | TODO | TODO |
-| `C` | `A -> D` | infinity | TODO | TODO |
-| `C` | `B -> D` | infinity | TODO | TODO |
+| `B` | `A -> C` | 7 | `3 + 2 = 5` | 5 |
+| `C` | `A -> D` | infinity | `5 + 1 = 6` | 6 |
+| `C` | `B -> D` | infinity | `2 + 1 = 3` | 3 |
 
 Give a shortest path from `A` to `D` and its length. 
+
+The shortest path from `A` to `D` is `A--B--C--D` which has a length of `3+2+1 = 6`.
 
 [**TODO**]
 
@@ -105,6 +107,11 @@ negative cycle exists. An empty matrix returns `[]`.
 **TODO 1.3:** Derive the time and auxiliary space bounds from the loops
 and copied matrix. Explain why a route found through `B` can be reused
 in the later `C` round. 
+
+The time complexity is O(V^3) because throughout the algorithm, we perform 3 for loops (k from 0 -> v-1, i from 0 -> v-1, j from 0 -> v-1), leading to V * V * V = V^3 iterations.
+The space bound is O(V^2) because we need to first copy the weights matrix into a distance matrix, which is made up of V^2 entries.
+A route found through `B` can be reused in the later `C` round because we use the route through `B`, and add combine it with `distance[C][D]` to to create the entire path of `A->B->C->D`
+
 
 
 
@@ -158,11 +165,18 @@ Use `a = "cat"` and `b = "cut"`. The first two rows are provided.
 |---|---|---|---|---|
 | Empty | 0 | 1 | 2 | 3 |
 | c | 1 | 0 | 1 | 2 |
-| ca | 2 | TODO | TODO | TODO |
-| cat | 3 | TODO | TODO | TODO |
+| ca | 2 | 1 | 1 | 2 |
+| cat | 3 | 2 | 2 | 1 |
 
 **TODO 2.1:** Fill the six cells. For `dp[2][2]`, show all three candidate
 costs and identify the operation that produces the minimum. 
+
+The three candidate costs are:
+Delete (dp[1][2] + 1) to delete `a` from "ca", then convert "c"->"cu" which is 1 + 1 = 2
+Insert (dp[2][1] + 1) to convert "ca" -> "c" then insert `u` which is 1 + 1 = 2
+Replace (dp[1][1] + 1) to convert "c" -> "c" then replace `a` with `u` which is 0 + 1 = 1
+
+So the minimum candidate is 1, which is produced by replacing `a` with `u`
 
 ### 2.2 Implementation and analysis
 
@@ -172,6 +186,12 @@ Empty strings are valid inputs. Character comparisons are case-sensitive.
 **TODO 2.3:** Derive time and space bounds for lengths `m` and `n`.
 Explain why transforming an empty string into a nonempty string requires
 a nonzero base-case value.
+
+The time complexity is O(mn) because we need to fill the table of (m+1)*(n+1) entries, which takes O(mn) operations.
+
+The sapce complexity is also O(mn) because we need to store a table with (m+1) rows and (n+1) columns, or m*n elements.
+
+Transforming an empty string into a nonempty string requires a nonzero base-case value because we have to use insertion, which adds a character at a cost of 1.
 
 ---
 
